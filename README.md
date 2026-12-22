@@ -1,0 +1,1 @@
+Two idiots tryna write a site, one of them actually knows HTML and the other one is just a roblox scripter werido
