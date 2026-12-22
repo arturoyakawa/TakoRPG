@@ -1,57 +1,66 @@
 const container = document.querySelector<HTMLDivElement>(".diagrama")!
 
 const atributos = container.querySelectorAll(".atributo") as NodeListOf<HTMLDivElement>;
-const resetButton = document.getElementById("resetar") as HTMLButtonElement
 
-function setToDefault(attribute: HTMLDivElement)
+type attributeValueDataset = {
+	default: string
+} & DOMStringMap
+
+function setToDefault(attributeValue: HTMLDivElement)
 {
-	const valorEl = attribute.querySelector(".valor") as Element & {
-		textContent: string
-	}
-	const a = attribute.dataset.default as string
-	console.log(valorEl)
-	valorEl.textContent = a
+	const dataSet = attributeValue.dataset as attributeValueDataset
+	attributeValue.textContent = dataSet.default
 }
 
 atributos.forEach((v)=>{
 	v.addEventListener("keydown", (e)=>{
-		const attributeScope = e.target as HTMLDivElement
-
-		if (e.key === "Enter")
+		const valueScope = e.target as HTMLDivElement
+		switch (e.key)
 		{
-			e.preventDefault()
-			attributeScope.blur();
+			case "Enter":
+				e.preventDefault()
+				valueScope.blur()
+				break
 		}
 	})
 
 	v.addEventListener("input", (e)=>{
-		const attributeScope = e.target as HTMLDivElement
+		const valueScope = e.target as HTMLDivElement
+		const text = valueScope.textContent ?? "";
+		const clean = text.replace(/\D/, "").slice(0,3)
+		const selection = window.getSelection()
+		const cursor = selection?.anchorOffset ?? 0
 
-		const limpo = attributeScope.textContent.replace(/[^\d-]/g, "").slice(0, 3);
-    	if (attributeScope.textContent !== limpo) {
-        	attributeScope.textContent = limpo;
-    	}
+		valueScope.textContent = clean
+
+		const range = document.createRange();
+		const textNode = valueScope.firstChild;
+
+		if (!textNode)
+			return
+
+		range.setStart(textNode, Math.min(cursor, clean.length));
+    	range.collapse(true);
+
+    	selection?.removeAllRanges();
+    	selection?.addRange(range);
 	})
 
 	v.addEventListener("focusin", (e)=>{
-		const attributeScope = e.target as HTMLDivElement
+		const valueScope = e.target as HTMLDivElement
 
-		attributeScope.textContent = ""
+		console.log("focus on", e.target)
+		valueScope.textContent = "_"
 	})
 
 	v.addEventListener("focusout", (e)=>{
-		const attributeScope = e.target as HTMLDivElement
-		const txtContent = attributeScope.textContent
-		if (txtContent.trim() === "")
+		const valueScope = e.target as HTMLDivElement
+		const txtContent = valueScope.textContent
+		const junkFilter = /\D/
+		if (junkFilter.test(txtContent))
 		{
-			console.log("able to erase")
-			setToDefault(v)
+			console.log("CLEAN UP !!!!!!!!!")
+			setToDefault(valueScope)
 		}
 	})
 })
-
-resetButton.addEventListener("click", () => {
-    atributos.forEach((attr) => {
-        setToDefault(attr)
-    });
-});

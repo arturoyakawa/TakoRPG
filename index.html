@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sistema RPG</title>
     <link rel="stylesheet" href="src/style.css" />
+	<script src="src/main.ts" defer></script>
   </head>
   <body>
     <div class="layout">
@@ -26,32 +27,32 @@
             <text class="diagrama__titulo" x="240" y="246" text-anchor="middle">ATRIBUTOS</text>
           </svg>
 
-          <div class="atributo" data-attr="agi" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Agilidade">1</span>
+          <div class="atributo" data-attr="agi">
+            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Agilidade" data-default="1">1</span>
             <span class="nome">Agilidade</span>
             <span class="sigla">AGI</span>
           </div>
 
-          <div class="atributo" data-attr="int" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Intelecto">1</span>
+          <div class="atributo" data-attr="int">
+            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Intelecto" data-default="1">1</span>
             <span class="nome">Intelecto</span>
             <span class="sigla">INT</span>
           </div>
 
-          <div class="atributo" data-attr="vig" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Vigor">1</span>
+          <div class="atributo" data-attr="vig">
+            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Vigor" data-default="1">1</span>
             <span class="nome">Vigor</span>
             <span class="sigla">VIG</span>
           </div>
 
-          <div class="atributo" data-attr="pre" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Presença">1</span>
+          <div class="atributo" data-attr="pre">
+            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Presença" data-default="1">1</span>
             <span class="nome">Presença</span>
             <span class="sigla">PRE</span>
           </div>
 
-          <div class="atributo" data-attr="for" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Força">1</span>
+          <div class="atributo" data-attr="for">
+            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Força" data-default="1">1</span>
             <span class="nome">Força</span>
             <span class="sigla">FOR</span>
           </div>
@@ -106,8 +107,6 @@
             </div>
           </div>
         </section>
-
-        <button class="reset-btn" id="reset-btn" type="button">Restaurar valores originais</button>
       </aside>
 
       <main class="col-center">
