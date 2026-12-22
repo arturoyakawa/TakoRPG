@@ -1,3 +1,8 @@
+import { supabase } from "./lib/supabase";
+
+const { data, error } = await supabase.auth.getSession()
+console.log({data, error})
+
 const container = document.querySelector<HTMLDivElement>(".diagrama")!
 
 const atributos = container.querySelectorAll(".atributo") as NodeListOf<HTMLDivElement>;
@@ -59,7 +64,6 @@ atributos.forEach((v)=>{
 		const junkFilter = /\D/
 		if (junkFilter.test(txtContent))
 		{
-			console.log("CLEAN UP !!!!!!!!!")
 			setToDefault(valueScope)
 		}
 	})
