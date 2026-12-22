@@ -13,7 +13,6 @@
   --enf: #bd700b;
 }
 
-/* BASE */
 
 * {
   box-sizing: border-box;
@@ -25,7 +24,6 @@ html, body {
   font-family: Georgia, "Times New Roman", serif;
 }
 
-/* LAYOUT PRINCIPAL */
 
 .layout {
   display: flex;
@@ -34,9 +32,6 @@ html, body {
   background: var(--bg);
 }
 
-/* =========================================
-   PAINEL DOS ATRIBUTOS
-   ========================================= */
 
 .painel-esquerdo {
   width: 390px;
@@ -50,8 +45,6 @@ html, body {
   align-items: center;
   gap: 20px;
 }
-
-/* DIAGRAMA */
 
 .diagrama {
   position: relative;
@@ -80,7 +73,6 @@ html, body {
   letter-spacing: .08em;
 }
 
-/* CÍRCULOS DOS ATRIBUTOS */
 
 .atributo {
   position: absolute;
@@ -107,7 +99,6 @@ html, body {
   z-index: 2;
 }
 
-/* POSIÇÕES */
 
 .atributo[data-attr="agi"] {
   top: 14%;
@@ -134,7 +125,6 @@ html, body {
   left: 72%;
 }
 
-/* VALORES */
 
 .atributo .valor {
   font-family: Georgia, serif;
@@ -167,9 +157,6 @@ html, body {
   color: white;
 }
 
-/* =========================================
-   BARRAS DE STATUS
-   ========================================= */
 
 .painel-barras {
   width: 100%;
@@ -193,7 +180,6 @@ html, body {
   color: #d2c9bc;
 }
 
-/* BARRAS */
 
 .barra {
   position: relative;
@@ -229,8 +215,6 @@ html, body {
 .stat-bloco.esforco .barra-preenchimento {
   background: #c4770d;
 }
-
-/* CONTROLES */
 
 .controles {
   position: relative;
