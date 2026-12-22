@@ -8,8 +8,8 @@
   </head>
   <body>
     <div class="layout">
-      <aside class="painel-esquerdo" aria-label="Ficha do personagem">
-        <div class="diagrama" data-cx="240" data-cy="240">
+      <aside class="painel-esquerdo">
+        <div class="diagrama">
           <svg class="diagrama__svg" viewBox="0 0 480 480" aria-hidden="true">
             <g class="diagrama__linhas">
               <line x1="240" y1="240" x2="240" y2="72" />
@@ -26,110 +26,102 @@
             <text class="diagrama__titulo" x="240" y="246" text-anchor="middle">ATRIBUTOS</text>
           </svg>
 
-          <div class="atributo" data-attr="agi" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Agilidade">1</span>
+          <div class="atributo" data-attr="agi">
+            <span class="valor" contenteditable="true">1</span>
             <span class="nome">Agilidade</span>
             <span class="sigla">AGI</span>
           </div>
-
-          <div class="atributo" data-attr="int" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Intelecto">1</span>
+          <div class="atributo" data-attr="int">
+            <span class="valor" contenteditable="true">1</span>
             <span class="nome">Intelecto</span>
             <span class="sigla">INT</span>
           </div>
-
-          <div class="atributo" data-attr="vig" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Vigor">1</span>
+          <div class="atributo" data-attr="vig">
+            <span class="valor" contenteditable="true">1</span>
             <span class="nome">Vigor</span>
             <span class="sigla">VIG</span>
           </div>
-
-          <div class="atributo" data-attr="pre" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Presença">1</span>
+          <div class="atributo" data-attr="pre">
+            <span class="valor" contenteditable="true">1</span>
             <span class="nome">Presença</span>
             <span class="sigla">PRE</span>
           </div>
-
-          <div class="atributo" data-attr="for" data-default="1">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Força">1</span>
+          <div class="atributo" data-attr="for">
+            <span class="valor" contenteditable="true">1</span>
             <span class="nome">Força</span>
             <span class="sigla">FOR</span>
           </div>
         </div>
 
-        <section class="painel-barras" aria-label="Status do personagem">
-          <div class="stat-bloco vida" data-stat="vida" data-max="10">
+        <section class="painel-barras">
+          <div class="stat-bloco vida">
             <span class="stat-titulo">VIDA</span>
             <div class="barra">
               <div class="barra-preenchimento" style="width: 100%;"></div>
               <div class="controles">
-                <button class="btn-acao" type="button" data-delta="-10" aria-label="Diminuir 10 de vida">&laquo;</button>
-                <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de vida">&lsaquo;</button>
+                <button class="btn-acao" type="button">&laquo;</button>
+                <button class="btn-acao" type="button">&lsaquo;</button>
               </div>
               <div class="valores">10 / 10</div>
               <div class="controles">
-                <button class="btn-acao" type="button" data-delta="1" aria-label="Aumentar 1 de vida">&rsaquo;</button>
-                <button class="btn-acao" type="button" data-delta="10" aria-label="Aumentar 10 de vida">&raquo;</button>
+                <button class="btn-acao" type="button">&rsaquo;</button>
+                <button class="btn-acao" type="button">&raquo;</button>
               </div>
             </div>
           </div>
 
-          <div class="stat-bloco sanidade" data-stat="sanidade" data-max="10">
+          <div class="stat-bloco sanidade">
             <span class="stat-titulo">SANIDADE</span>
             <div class="barra">
               <div class="barra-preenchimento" style="width: 100%;"></div>
               <div class="controles">
-                <button class="btn-acao" type="button" data-delta="-10" aria-label="Diminuir 10 de sanidade">&laquo;</button>
-                <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de sanidade">&lsaquo;</button>
+                <button class="btn-acao" type="button">&laquo;</button>
+                <button class="btn-acao" type="button">&lsaquo;</button>
               </div>
               <div class="valores">10 / 10</div>
               <div class="controles">
-                <button class="btn-acao" type="button" data-delta="1" aria-label="Aumentar 1 de sanidade">&rsaquo;</button>
-                <button class="btn-acao" type="button" data-delta="10" aria-label="Aumentar 10 de sanidade">&raquo;</button>
+                <button class="btn-acao" type="button">&rsaquo;</button>
+                <button class="btn-acao" type="button">&raquo;</button>
               </div>
             </div>
           </div>
 
-          <div class="stat-bloco esforco" data-stat="esforco" data-max="10">
+          <div class="stat-bloco esforco">
             <span class="stat-titulo">ESFORÇO</span>
             <div class="barra">
               <div class="barra-preenchimento" style="width: 100%;"></div>
               <div class="controles">
-                <button class="btn-acao" type="button" data-delta="-10" aria-label="Diminuir 10 de esforço">&laquo;</button>
-                <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de esforço">&lsaquo;</button>
+                <button class="btn-acao" type="button">&laquo;</button>
+                <button class="btn-acao" type="button">&lsaquo;</button>
               </div>
               <div class="valores">10 / 10</div>
               <div class="controles">
-                <button class="btn-acao" type="button" data-delta="1" aria-label="Aumentar 1 de esforço">&rsaquo;</button>
-                <button class="btn-acao" type="button" data-delta="10" aria-label="Aumentar 10 de esforço">&raquo;</button>
+                <button class="btn-acao" type="button">&rsaquo;</button>
+                <button class="btn-acao" type="button">&raquo;</button>
               </div>
             </div>
           </div>
         </section>
 
-        <button class="reset-btn" id="reset-btn" type="button">Restaurar valores originais</button>
+        <button class="reset-btn" type="button">Restaurar valores originais</button>
       </aside>
 
       <main class="col-center">
         <div class="skills-head">
           <h1 class="skills-title">PERÍCIAS</h1>
-          <button class="plus-btn" id="open-modal" type="button" aria-label="Adicionar perícia">+</button>
+          <button class="plus-btn" type="button">+</button>
         </div>
-        <ul class="skills-list" id="skills-list"></ul>
+        <ul class="skills-list"></ul>
       </main>
-
-      <section class="col-right" aria-hidden="true"></section>
     </div>
 
     <dialog id="skill-modal">
-      <form class="modal-form" id="skill-form" method="dialog">
+      <form class="modal-form" method="dialog">
         <h2>Nova perícia</h2>
-
         <label class="field">
           <span>Nome da perícia</span>
           <input type="text" id="f-nome" autocomplete="off" required />
         </label>
-
         <label class="field">
           <span>Atributo</span>
           <select id="f-attr">
@@ -140,19 +132,16 @@
             <option value="VIG">VIG</option>
           </select>
         </label>
-
         <label class="field">
           <span>Dados</span>
           <input type="text" id="campo-dados" autocomplete="off" />
         </label>
-
         <label class="field">
           <span>A+</span>
           <input type="text" id="f-amais" autocomplete="off" />
         </label>
-
         <div class="modal-actions">
-          <button class="btn-sec" id="close-modal" type="button">Cancelar</button>
+          <button class="btn-sec" type="button">Cancelar</button>
           <button class="btn-pri" type="submit">Salvar</button>
         </div>
       </form>
