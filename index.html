@@ -4,125 +4,155 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sistema RPG</title>
-    <link rel="stylesheet", href="src/style.css">
+    <link rel="stylesheet" href="src/style.css" />
   </head>
   <body>
-    <div class="diagrama" data-cx="240" data-cy="240">
-      <!-- Camada SVG: linhas de conexão, círculos centrais e texto -->
-      <svg class="diagrama__svg" viewBox="0 0 480 480" aria-hidden="true">
-        <g class="diagrama__linhas">
-          <line x1="240" y1="240" x2="240" y2="72" />
-          <line x1="240" y1="240" x2="398" y2="187" />
-          <line x1="240" y1="240" x2="336" y2="374" />
-          <line x1="240" y1="240" x2="144" y2="374" />
-          <line x1="240" y1="240" x2="82"  y2="187" />
-        </g>
+    <aside class="painel-esquerdo" aria-label="Ficha do personagem">
+      <div class="diagrama" data-cx="240" data-cy="240">
+        <svg class="diagrama__svg" viewBox="0 0 480 480" aria-hidden="true">
+          <g class="diagrama__linhas">
+            <line x1="240" y1="240" x2="240" y2="72" />
+            <line x1="240" y1="240" x2="398" y2="187" />
+            <line x1="240" y1="240" x2="336" y2="374" />
+            <line x1="240" y1="240" x2="144" y2="374" />
+            <line x1="240" y1="240" x2="82" y2="187" />
+          </g>
+          <g class="diagrama__aneis" fill="none" stroke="#f4f4f4">
+            <circle cx="240" cy="240" r="145" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6" />
+            <circle cx="240" cy="240" r="115" stroke-width="2" opacity="0.8" />
+          </g>
+          <circle cx="240" cy="240" r="88" fill="#f4f4f4" />
+          <text class="diagrama__titulo" x="240" y="246" text-anchor="middle">ATRIBUTOS</text>
+        </svg>
 
-        <g class="diagrama__aneis" fill="none" stroke="#f4f4f4">
-          <circle cx="240" cy="240" r="145" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6" />
-          <circle cx="240" cy="240" r="115" stroke-width="2" opacity="0.8" />
-        </g>
-
-        <circle cx="240" cy="240" r="88" fill="#f4f4f4" />
-        <text class="diagrama__titulo" x="240" y="246" text-anchor="middle">
-          ATRIBUTOS
-        </text>
-      </svg>
-
-      <!-- Os 5 atributos editáveis -->
-      <div class="atributo" data-attr="agi" data-default="1">
-        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Agilidade">1</span>
-        <span class="nome">Agilidade</span>
-        <span class="sigla">AGI</span>
-      </div>
-
-      <div class="atributo" data-attr="int" data-default="1">
-        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Intelecto">1</span>
-        <span class="nome">Intelecto</span>
-        <span class="sigla">INT</span>
-      </div>
-
-      <div class="atributo" data-attr="vig" data-default="1">
-        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Vigor">1</span>
-        <span class="nome">Vigor</span>
-        <span class="sigla">VIG</span>
-      </div>
-
-      <div class="atributo" data-attr="pre" data-default="1">
-        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Presença">1</span>
-        <span class="nome">Presença</span>
-        <span class="sigla">PRE</span>
-      </div>
-
-      <div class="atributo" data-attr="for" data-default="1">
-        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Força">1</span>
-        <span class="nome">Força</span>
-        <span class="sigla">FOR</span>
-      </div>
-    </div>
-
-    <!-- Barras de status (VIDA, SANIDADE e ESFORÇO) -->
-    <section class="painel-barras" aria-label="Status do personagem">
-      <div class="stat-bloco vida">
-        <span class="stat-titulo">VIDA</span>
-        <div class="barra">
-          <div class="barra-preenchimento" style="width: 100%;"></div>
-
-          <div class="controles">
-            <button class="btn-acao" type="button" aria-label="Diminuir 10 de vida">&laquo;</button>
-            <button class="btn-acao" type="button" aria-label="Diminuir 1 de vida">&lsaquo;</button>
-          </div>
-
-          <div class="valores">10 / 10</div>
-
-          <div class="controles">
-            <button class="btn-acao" type="button" aria-label="Aumentar 1 de vida">&rsaquo;</button>
-            <button class="btn-acao" type="button" aria-label="Aumentar 10 de vida">&raquo;</button>
-          </div>
+        <div class="atributo" data-attr="agi" data-default="1">
+          <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Agilidade">1</span>
+          <span class="nome">Agilidade</span>
+          <span class="sigla">AGI</span>
+        </div>
+        <div class="atributo" data-attr="int" data-default="1">
+          <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Intelecto">1</span>
+          <span class="nome">Intelecto</span>
+          <span class="sigla">INT</span>
+        </div>
+        <div class="atributo" data-attr="vig" data-default="1">
+          <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Vigor">1</span>
+          <span class="nome">Vigor</span>
+          <span class="sigla">VIG</span>
+        </div>
+        <div class="atributo" data-attr="pre" data-default="1">
+          <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Presença">1</span>
+          <span class="nome">Presença</span>
+          <span class="sigla">PRE</span>
+        </div>
+        <div class="atributo" data-attr="for" data-default="1">
+          <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Força">1</span>
+          <span class="nome">Força</span>
+          <span class="sigla">FOR</span>
         </div>
       </div>
 
-      <div class="stat-bloco sanidade">
-        <span class="stat-titulo">SANIDADE</span>
-        <div class="barra">
-          <div class="barra-preenchimento" style="width: 100%;"></div>
-
-          <div class="controles">
-            <button class="btn-acao" type="button" aria-label="Diminuir 10 de sanidade">&laquo;</button>
-            <button class="btn-acao" type="button" aria-label="Diminuir 1 de sanidade">&lsaquo;</button>
-          </div>
-
-          <div class="valores">10 / 10</div>
-
-          <div class="controles">
-            <button class="btn-acao" type="button" aria-label="Aumentar 1 de sanidade">&rsaquo;</button>
-            <button class="btn-acao" type="button" aria-label="Aumentar 10 de sanidade">&raquo;</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="stat-bloco esforco">
-        <span class="stat-titulo">ESFORÇO</span>
-        <div class="barra">
-          <div class="barra-preenchimento" style="width: 100%;"></div>
-
-          <div class="controles">
-            <button class="btn-acao" type="button" aria-label="Diminuir 10 de esforço">&laquo;</button>
-            <button class="btn-acao" type="button" aria-label="Diminuir 1 de esforço">&lsaquo;</button>
-          </div>
-
-          <div class="valores">10 / 10</div>
-
-          <div class="controles">
-            <button class="btn-acao" type="button" aria-label="Aumentar 1 de esforço">&rsaquo;</button>
-            <button class="btn-acao" type="button" aria-label="Aumentar 10 de esforço">&raquo;</button>
+      <section class="painel-barras" aria-label="Status do personagem">
+        <div class="stat-bloco vida" data-stat="vida" data-max="10">
+          <span class="stat-titulo">VIDA</span>
+          <div class="barra">
+            <div class="barra-preenchimento" style="width: 100%;"></div>
+            <div class="controles">
+              <button class="btn-acao" type="button" data-delta="-10" aria-label="Diminuir 10 de vida">&laquo;</button>
+              <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de vida">&lsaquo;</button>
+            </div>
+            <div class="valores">10 / 10</div>
+            <div class="controles">
+              <button class="btn-acao" type="button" data-delta="1" aria-label="Aumentar 1 de vida">&rsaquo;</button>
+              <button class="btn-acao" type="button" data-delta="10" aria-label="Aumentar 10 de vida">&raquo;</button>
+            </div>
           </div>
         </div>
+
+        <div class="stat-bloco sanidade" data-stat="sanidade" data-max="10">
+          <span class="stat-titulo">SANIDADE</span>
+          <div class="barra">
+            <div class="barra-preenchimento" style="width: 100%;"></div>
+            <div class="controles">
+              <button class="btn-acao" type="button" data-delta="-10" aria-label="Diminuir 10 de sanidade">&laquo;</button>
+              <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de sanidade">&lsaquo;</button>
+            </div>
+            <div class="valores">10 / 10</div>
+            <div class="controles">
+              <button class="btn-acao" type="button" data-delta="1" aria-label="Aumentar 1 de sanidade">&rsaquo;</button>
+              <button class="btn-acao" type="button" data-delta="10" aria-label="Aumentar 10 de sanidade">&raquo;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-bloco esforco" data-stat="esforco" data-max="10">
+          <span class="stat-titulo">ESFORÇO</span>
+          <div class="barra">
+            <div class="barra-preenchimento" style="width: 100%;"></div>
+            <div class="controles">
+              <button class="btn-acao" type="button" data-delta="-10" aria-label="Diminuir 10 de esforço">&laquo;</button>
+              <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de esforço">&lsaquo;</button>
+            </div>
+            <div class="valores">10 / 10</div>
+            <div class="controles">
+              <button class="btn-acao" type="button" data-delta="1" aria-label="Aumentar 1 de esforço">&rsaquo;</button>
+              <button class="btn-acao" type="button" data-delta="10" aria-label="Aumentar 10 de esforço">&raquo;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <button id="resetar" type="button">Restaurar valores originais</button>
+    </aside>
+
+    <section class="pericias" aria-label="Perícias">
+      <div class="pericias__topo">
+        <span class="pericias__titulo">PERÍCIAS</span>
+        <button type="button" class="btn-mais" id="btn-abrir-modal" aria-label="Adicionar perícia">+</button>
       </div>
+      <ul class="pericias__lista" id="lista-pericias"></ul>
     </section>
 
-    <button id="resetar" type="button">Restaurar valores originais</button>
+    <dialog class="modal-pericia" id="modal-pericia">
+      <form method="dialog" class="modal-pericia__form" id="form-pericia">
+        <h2 class="modal-pericia__titulo">Nova perícia</h2>
+        <label class="campo">
+          <span>nome da perícia</span>
+          <input type="text" id="campo-nome" required autocomplete="off" />
+        </label>
+        <label class="campo">
+          <span>atributo</span>
+          <select id="campo-atributo">
+            <option value="AGI">AGI</option>
+            <option value="INT">INT</option>
+            <option value="VIG">VIG</option>
+            <option value="PRE">PRE</option>
+            <option value="FOR">FOR</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span>dados</span>
+          <input type="text" id="campo-dados" autocomplete="off" />
+        </label>
+        <label class="campo">
+          <span>A+</span>
+          <input type="text" id="campo-a-mais" autocomplete="off" />
+        </label>
+        <div class="modal-pericia__acoes">
+          <button type="button" class="btn-cancelar" id="btn-fechar-modal">Cancelar</button>
+          <button type="submit" class="btn-salvar">Salvar</button>
+        </div>
+      </form>
+    </dialog>
 
-    <script src="src/main.ts" defer type="module"></script>
+    <template id="tpl-pericia">
+      <li class="pericia-linha">
+        <span class="pericia-linha__nome"></span>
+        <span class="pericia-linha__attr"></span>
+        <span class="pericia-linha__dados"></span>
+        <span class="pericia-linha__amais"></span>
+        <button type="button" class="pericia-linha__remover" aria-label="Remover perícia">×</button>
+      </li>
+    </template>
   </body>
 </html>
