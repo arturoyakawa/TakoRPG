@@ -27,7 +27,7 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(340px, 460px) minmax(320px, 1fr) minmax(180px, 360px);
+  grid-template-columns: 420px 1fr;
   min-height: 100vh;
   width: 100%;
 }
@@ -40,13 +40,14 @@ body {
   align-items: center;
   gap: 20px;
   background: var(--panel);
+  min-height: 100vh;
 }
 
 .diagrama {
   position: relative;
   width: 100%;
-  max-width: 410px;
-  height: 360px;
+  max-width: 380px;
+  height: 340px;
 }
 
 .diagrama__svg {
@@ -214,11 +215,10 @@ body {
 
 .col-center {
   padding: 22px 24px;
-  border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 14px;
-  align-self: start;
+  min-height: 100vh;
 }
 
 .skills-head {
@@ -297,7 +297,7 @@ body {
 }
 
 .col-right {
-  min-height: 100vh;
+  display: none;
 }
 
 dialog {
@@ -366,18 +366,14 @@ dialog::backdrop {
   font-weight: 700;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 800px) {
   .layout {
     grid-template-columns: 1fr;
   }
 
-  .painel-esquerdo,
-  .col-center {
+  .painel-esquerdo {
     border-right: 0;
     border-bottom: 1px solid var(--line);
-  }
-
-  .col-right {
-    display: none;
+    min-height: auto;
   }
 }
