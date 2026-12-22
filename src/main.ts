@@ -3,8 +3,6 @@ const container = document.querySelector<HTMLDivElement>(".diagrama")!
 const atributos = container.querySelectorAll(".atributo") as NodeListOf<HTMLDivElement>;
 const resetButton = document.getElementById("resetar") as HTMLButtonElement
 
-type safeAttr = Element & {dataset: DOMStringMap & {default: string}}
-
 function setToDefault(attribute: HTMLDivElement)
 {
 	const valorEl = attribute.querySelector(".valor") as Element & {
