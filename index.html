@@ -63,39 +63,6 @@
 
     <button id="resetar" type="button">Restaurar valores originais</button>
 
-    <script>
-      const container = document.querySelector(".diagrama");
-      const atributos = container.querySelectorAll(".atributo");
-
-      container.addEventListener("keydown", (e) => {
-        if (e.target.matches(".valor") && e.key === "Enter") {
-          e.preventDefault();
-          e.target.blur();
-        }
-      });
-
-      container.addEventListener("input", (e) => {
-        if (!e.target.matches(".valor")) return;
-        const limpo = e.target.textContent.replace(/[^\d-]/g, "").slice(0, 3);
-        if (e.target.textContent !== limpo) {
-          e.target.textContent = limpo;
-        }
-      });
-
-      container.addEventListener("blur", (e) => {
-        if (!e.target.matches(".valor")) return;
-        const attr = e.target.closest(".atributo");
-        if (e.target.textContent.trim() === "" || e.target.textContent === "-") {
-          e.target.textContent = attr.dataset.default;
-        }
-      }, true);
-
-      document.getElementById("resetar").addEventListener("click", () => {
-        atributos.forEach((attr) => {
-          const valorEl = attr.querySelector(".valor");
-          if (valorEl) valorEl.textContent = attr.dataset.default;
-        });
-      });
-    </script>
+    <script src="src/main.ts" defer type="module"></script>
   </body>
 </html>
