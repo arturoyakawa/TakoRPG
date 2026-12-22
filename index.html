@@ -4,7 +4,215 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sistema RPG</title>
-    <link rel="stylesheet" href="Visual.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #0e0e0e;
+        color: #f4f4f4;
+        font-family: "Pixels", Georgia, serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        gap: 20px;
+        padding: 16px;
+      }
+
+      .diagrama {
+        position: relative;
+        width: min(480px, 100%);
+        aspect-ratio: 1 / 1;
+      }
+
+      .diagrama__svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        display: block;
+      }
+
+      .diagrama__linhas line {
+        stroke: #f4f4f4;
+        stroke-width: 2;
+      }
+
+      .diagrama__titulo {
+        fill: #111;
+        font-family: Georgia, serif;
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 2px;
+      }
+
+      .atributo {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #0e0e0e;
+        border: 4px solid #f4f4f4;
+        box-shadow: 0 0 0 3px #0e0e0e, 0 0 0 5px #f4f4f4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        transform: translate(-50%, -50%);
+      }
+
+      .atributo[data-attr="agi"] { top: 15%;    left: 50%; }     /* -90°  */
+      .atributo[data-attr="int"] { top: 38.96%; left: 82.9%; }   /* -18°  */
+      .atributo[data-attr="vig"] { top: 77.92%; left: 70%; }     /*  54°  */
+      .atributo[data-attr="pre"] { top: 77.92%; left: 30%; }     /* 126°  */
+      .atributo[data-attr="for"] { top: 38.96%; left: 17.08%; }  /* 198°  */
+
+      /* Número editável */
+      .valor {
+        font-family: "Arial", sans-serif;
+        font-size: 2.1rem;
+        font-weight: bold;
+        color: #d8ecff;
+        cursor: pointer;
+        outline: none;
+        min-width: 40px;
+        line-height: 1.1;
+        border-radius: 6px;
+        transition: background 0.2s;
+      }
+
+      .valor:hover,
+      .valor:focus {
+        background-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .nome {
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #ccc;
+        margin-top: 2px;
+      }
+
+      .sigla {
+        font-size: 1.15rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      /* Barras de status */
+      .painel-barras {
+        width: min(720px, 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        font-family: Arial, sans-serif;
+      }
+
+      .stat-bloco {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .stat-titulo {
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #e0e0e0;
+      }
+
+      .barra {
+        position: relative;
+        width: 100%;
+        height: 54px;
+        background-color: #161616;
+        border: 1px solid #333;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .barra-preenchimento {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 100%;
+        transition: width 0.2s ease;
+        z-index: 0;
+      }
+
+      .vida .barra-preenchimento { background-color: #b51f24; }
+      .sanidade .barra-preenchimento { background-color: #7c2ae8; }
+      .esforco .barra-preenchimento { background-color: #e67e00; }
+
+      .controles {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        height: 100%;
+      }
+
+      .btn-acao {
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: 700;
+        width: 44px;
+        height: 100%;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: background-color 0.15s ease;
+      }
+
+      .btn-acao:hover {
+        background-color: rgba(255, 255, 255, 0.14);
+      }
+
+      .btn-acao:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -3px;
+        border-radius: 4px;
+      }
+
+      .valores {
+        position: relative;
+        z-index: 1;
+        font-size: 1.55rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: #fff;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+        user-select: none;
+      }
+
+      #resetar {
+        background: transparent;
+        color: #bbb;
+        border: 1px solid #444;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+
+      #resetar:hover {
+        color: #fff;
+        border-color: #fff;
+      }
+    </style>
   </head>
   <body>
     <div class="diagrama" data-cx="240" data-cy="240">
@@ -60,6 +268,66 @@
         <span class="sigla">FOR</span>
       </div>
     </div>
+
+    <!-- Barras de status (VIDA, SANIDADE e ESFORÇO) -->
+    <section class="painel-barras" aria-label="Status do personagem">
+      <div class="stat-bloco vida">
+        <span class="stat-titulo">VIDA</span>
+        <div class="barra">
+          <div class="barra-preenchimento" style="width: 100%;"></div>
+
+          <div class="controles">
+            <button class="btn-acao" type="button" aria-label="Diminuir 10 de vida">&laquo;</button>
+            <button class="btn-acao" type="button" aria-label="Diminuir 1 de vida">&lsaquo;</button>
+          </div>
+
+          <div class="valores">10 / 10</div>
+
+          <div class="controles">
+            <button class="btn-acao" type="button" aria-label="Aumentar 1 de vida">&rsaquo;</button>
+            <button class="btn-acao" type="button" aria-label="Aumentar 10 de vida">&raquo;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-bloco sanidade">
+        <span class="stat-titulo">SANIDADE</span>
+        <div class="barra">
+          <div class="barra-preenchimento" style="width: 100%;"></div>
+
+          <div class="controles">
+            <button class="btn-acao" type="button" aria-label="Diminuir 10 de sanidade">&laquo;</button>
+            <button class="btn-acao" type="button" aria-label="Diminuir 1 de sanidade">&lsaquo;</button>
+          </div>
+
+          <div class="valores">10 / 10</div>
+
+          <div class="controles">
+            <button class="btn-acao" type="button" aria-label="Aumentar 1 de sanidade">&rsaquo;</button>
+            <button class="btn-acao" type="button" aria-label="Aumentar 10 de sanidade">&raquo;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-bloco esforco">
+        <span class="stat-titulo">ESFORÇO</span>
+        <div class="barra">
+          <div class="barra-preenchimento" style="width: 100%;"></div>
+
+          <div class="controles">
+            <button class="btn-acao" type="button" aria-label="Diminuir 10 de esforço">&laquo;</button>
+            <button class="btn-acao" type="button" aria-label="Diminuir 1 de esforço">&lsaquo;</button>
+          </div>
+
+          <div class="valores">10 / 10</div>
+
+          <div class="controles">
+            <button class="btn-acao" type="button" aria-label="Aumentar 1 de esforço">&rsaquo;</button>
+            <button class="btn-acao" type="button" aria-label="Aumentar 10 de esforço">&raquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <button id="resetar" type="button">Restaurar valores originais</button>
 
