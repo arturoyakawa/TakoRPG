@@ -1,0 +1,116 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0e0e0e;
+  color: #f4f4f4;
+  font-family: 'Pixels', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  gap: 20px;
+  padding: 16px;
+}
+
+.diagrama {
+  position: relative;
+  width: min(480px, 100%);
+  aspect-ratio: 1 / 1;
+}
+
+.diagrama__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+.diagrama__linhas line {
+  stroke: #f4f4f4;
+  stroke-width: 2;
+}
+
+.diagrama__titulo {
+  fill: #111;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.atributo {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #0e0e0e;
+  border: 4px solid #f4f4f4;
+  box-shadow: 0 0 0 3px #0e0e0e, 0 0 0 5px #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.atributo[data-attr="agi"] { top: 15%;    left: 50%; }     /* -90°  */
+.atributo[data-attr="int"] { top: 38.96%; left: 82.9%; }   /* -18°  */
+.atributo[data-attr="vig"] { top: 77.92%; left: 70%; }     /*  54°  */
+.atributo[data-attr="pre"] { top: 77.92%; left: 30%; }     /* 126°  */
+.atributo[data-attr="for"] { top: 38.96%; left: 17.08%; }  /* 198°  */
+
+/* Número editável */
+.valor {
+  font-family: 'Arial', sans-serif;
+  font-size: 2.1rem;
+  font-weight: bold;
+  color: #d8ecff;
+  cursor: pointer;
+  outline: none;
+  min-width: 40px;
+  line-height: 1.1;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.valor:hover,
+.valor:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nome {
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ccc;
+  margin-top: 2px;
+}
+
+.sigla {
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+button {
+  background: transparent;
+  color: #bbb;
+  border: 1px solid #444;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+button:hover {
+  color: #fff;
+  border-color: #fff;
+}

@@ -1,8 +1,101 @@
 <!doctype html>
-<html lang="pt-R">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <title>Atriutos RPG -interaivo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema RPG</title>
+    <link rel="stylesheet" href="Visual.css" />
   </head>
-</html>
+  <body>
+    <div class="diagrama" data-cx="240" data-cy="240">
+      <!-- Camada SVG: linhas de conexão, círculos centrais e texto -->
+      <svg class="diagrama__svg" viewBox="0 0 480 480" aria-hidden="true">
+        <g class="diagrama__linhas">
+          <line x1="240" y1="240" x2="240" y2="72" />
+          <line x1="240" y1="240" x2="398" y2="187" />
+          <line x1="240" y1="240" x2="336" y2="374" />
+          <line x1="240" y1="240" x2="144" y2="374" />
+          <line x1="240" y1="240" x2="82"  y2="187" />
+        </g>
+
+        <g class="diagrama__aneis" fill="none" stroke="#f4f4f4">
+          <circle cx="240" cy="240" r="145" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6" />
+          <circle cx="240" cy="240" r="115" stroke-width="2" opacity="0.8" />
+        </g>
+
+        <circle cx="240" cy="240" r="88" fill="#f4f4f4" />
+        <text class="diagrama__titulo" x="240" y="246" text-anchor="middle">
+          ATRIBUTOS
+        </text>
+      </svg>
+
+      <!-- Os 5 atributos editáveis -->
+      <div class="atributo" data-attr="agi" data-default="1">
+        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Agilidade">1</span>
+        <span class="nome">Agilidade</span>
+        <span class="sigla">AGI</span>
+      </div>
+
+      <div class="atributo" data-attr="int" data-default="1">
+        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Intelecto">1</span>
+        <span class="nome">Intelecto</span>
+        <span class="sigla">INT</span>
+      </div>
+
+      <div class="atributo" data-attr="vig" data-default="1">
+        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Vigor">1</span>
+        <span class="nome">Vigor</span>
+        <span class="sigla">VIG</span>
+      </div>
+
+      <div class="atributo" data-attr="pre" data-default="1">
+        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Presença">1</span>
+        <span class="nome">Presença</span>
+        <span class="sigla">PRE</span>
+      </div>
+
+      <div class="atributo" data-attr="for" data-default="1">
+        <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Força">1</span>
+        <span class="nome">Força</span>
+        <span class="sigla">FOR</span>
+      </div>
+    </div>
+
+    <button id="resetar" type="button">Restaurar valores originais</button>
+
+    <script>
+      const container = document.querySelector(".diagrama");
+      const atributos = container.querySelectorAll(".atributo");
+
+      container.addEventListener("keydown", (e) => {
+        if (e.target.matches(".valor") && e.key === "Enter") {
+          e.preventDefault();
+          e.target.blur();
+        }
+      });
+
+      container.addEventListener("input", (e) => {
+        if (!e.target.matches(".valor")) return;
+        const limpo = e.target.textContent.replace(/[^\d-]/g, "").slice(0, 3);
+        if (e.target.textContent !== limpo) {
+          e.target.textContent = limpo;
+        }
+      });
+
+      container.addEventListener("blur", (e) => {
+        if (!e.target.matches(".valor")) return;
+        const attr = e.target.closest(".atributo");
+        if (e.target.textContent.trim() === "" || e.target.textContent === "-") {
+          e.target.textContent = attr.dataset.default;
+        }
+      }, true);
+
+      document.getElementById("resetar").addEventListener("click", () => {
+        atributos.forEach((attr) => {
+          const valorEl = attr.querySelector(".valor");
+          if (valorEl) valorEl.textContent = attr.dataset.default;
+        });
+      });
+    </script>
+  </body>
 </html>
