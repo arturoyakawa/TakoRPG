@@ -49,3 +49,18 @@ USING (
         AND campaign_members.member_id = auth.uid()
     )
 );
+
+CREATE POLICY "GMs can update campaign characters"
+ON public.characters
+FOR UPDATE
+TO authenticated
+USING (
+    EXISTS (
+        SELECT 1
+        FROM public.campaign_characters cc
+        JOIN public.campaign_members cm ON cc.campaign_id = cm.campaign_id
+        WHERE cc.character_id = characters.id
+        AND cm.member_id = auth.uid()
+        AND cm.role = 'GM'
+    )
+);
