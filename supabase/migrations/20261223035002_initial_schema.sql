@@ -1,3 +1,4 @@
+--datamodel
 CREATE TABLE public.profiles (
     id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
     username TEXT NOT NULL UNIQUE
@@ -26,4 +27,25 @@ CREATE TABLE public.campaign_characters (
     campaign_id UUID REFERENCES public.campaigns(id) ON DELETE CASCADE,
     character_id UUID REFERENCES public.characters(id) ON DELETE CASCADE,
     PRIMARY KEY (campaign_id, character_id)
+);
+
+-- rls
+ALTER TABLE public.campaigns ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.characters ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.campaign_members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.campaign_characters ENABLE ROW LEVEL SECURITY;
+
+-- rulerulerulerulerulerule
+CREATE POLICY "Members can view campaigns"
+ON public.campaigns
+FOR SELECT
+TO authenticated
+USING (
+    EXISTS (
+        SELECT 1
+        FROM public.campaign_members
+        WHERE campaign_members.campaign_id = campaigns.id
+        AND campaign_members.member_id = auth.uid()
+    )
 );
