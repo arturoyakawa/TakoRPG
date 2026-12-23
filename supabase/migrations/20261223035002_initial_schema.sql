@@ -20,3 +20,9 @@ CREATE TABLE public.characters (
 	player_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
 	information JSONB NOT NULL
 );git st
+
+CREATE TABLE public.campaign_characters (
+    campaign_id UUID REFERENCES public.campaigns(id) ON DELETE CASCADE,
+    character_id UUID REFERENCES public.characters(id) ON DELETE CASCADE,
+    PRIMARY KEY (campaign_id, character_id)
+);
