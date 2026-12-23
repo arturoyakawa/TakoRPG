@@ -5,14 +5,14 @@ CREATE TABLE public.profiles (
 
 CREATE TABLE public.campaigns (
 	id UUID PRIMARY KEY,
-	gm_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
 	campaign_name TEXT NOT NULL
 );
 
-CREATE TABLE public.player_campaigns (
-	campaign_id UUID REFERENCES public.campaigns(id) ON DELETE CASCADE,
-	player_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
-	PRIMARY KEY (campaign_id, player_id)
+CREATE TABLE public.campaign_members (
+    campaign_id UUID REFERENCES public.campaigns(id) ON DELETE CASCADE,
+    member_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
+	is_gm BOOLEAN NOT NULL DEFAULT FALSE,
+    PRIMARY KEY (campaign_id, member_id)
 );
 
 CREATE TABLE public.characters (
