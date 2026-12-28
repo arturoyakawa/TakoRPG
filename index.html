@@ -1,178 +1,253 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sistema RPG</title>
-    <link rel="stylesheet" href="src/style.css" />
-	<script type="module" src="src/main.ts" defer></script>
-  </head>
-  <body>
-    <div class="layout">
-      <aside class="painel-esquerdo" aria-label="Ficha do personagem">
-        <div class="diagrama" data-cx="240" data-cy="240">
-          <svg class="diagrama__svg" viewBox="0 0 480 480" aria-hidden="true">
-            <g class="diagrama__linhas">
-              <line x1="240" y1="240" x2="240" y2="72" />
-              <line x1="240" y1="240" x2="398" y2="187" />
-              <line x1="240" y1="240" x2="336" y2="374" />
-              <line x1="240" y1="240" x2="144" y2="374" />
-              <line x1="240" y1="240" x2="82" y2="187" />
-            </g>
-            <g class="diagrama__aneis" fill="none" stroke="#f4f4f4">
-              <circle cx="240" cy="240" r="145" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6" />
-              <circle cx="240" cy="240" r="115" stroke-width="2" opacity="0.8" />
-            </g>
-            <circle cx="240" cy="240" r="88" fill="#f4f4f4" />
-            <text class="diagrama__titulo" x="240" y="246" text-anchor="middle">ATRIBUTOS</text>
-          </svg>
-
-          <div class="atributo" data-attr="agi">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Agilidade" data-default="1">1</span>
-            <span class="nome">Agilidade</span>
-            <span class="sigla">AGI</span>
-          </div>
-
-          <div class="atributo" data-attr="int">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Intelecto" data-default="1">1</span>
-            <span class="nome">Intelecto</span>
-            <span class="sigla">INT</span>
-          </div>
-
-          <div class="atributo" data-attr="vig">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Vigor" data-default="1">1</span>
-            <span class="nome">Vigor</span>
-            <span class="sigla">VIG</span>
-          </div>
-
-          <div class="atributo" data-attr="pre">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Presença" data-default="1">1</span>
-            <span class="nome">Presença</span>
-            <span class="sigla">PRE</span>
-          </div>
-
-          <div class="atributo" data-attr="for">
-            <span class="valor" contenteditable="true" role="textbox" aria-label="Valor de Força" data-default="1">1</span>
-            <span class="nome">Força</span>
-            <span class="sigla">FOR</span>
-          </div>
-        </div>
-
-        <section class="painel-barras" aria-label="Status do personagem">
-          <div class="stat-bloco vida" data-stat="vida" data-max="10">
-			<div class="barra-titulo">
-				<span class="stat-titulo">VIDA</span>
-				<button class="btn-acao" type="button"></button>
-				 <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de vida">
-					<img class="icone" src="src/assets/editicon.png">
-				 </button>
-			</div>
-            <div class="barra">
-              <div class="barra-preenchimento" style="width: 100%;"></div>
-              <div class="controles">
-                <button class="btn-acao" type="button" data-delta="-10" aria-label="Diminuir 10 de vida">&laquo;</button>
-                <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de vida">&lsaquo;</button>
-              </div>
-              <div class="valores">10 / 10</div>
-              <div class="controles">
-                <button class="btn-acao" type="button" data-delta="1" aria-label="Aumentar 1 de vida">&rsaquo;</button>
-                <button class="btn-acao" type="button" data-delta="10" aria-label="Aumentar 10 de vida">&raquo;</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="stat-bloco sanidade" data-stat="sanidade" data-max="10">
-			<div class="barra-titulo">
-				<span class="stat-titulo">SANIDADE</span>
-				<button class="btn-acao" type="button"></button>
-				 <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de vida">
-					<img class="icone" src="src/assets/editicon.png">
-				 </button>
-			</div>
-            <div class="barra">
-              <div class="barra-preenchimento" style="width: 100%;"></div>
-              <div class="controles">
-                <button class="btn-acao" type="button" data-delta="-10" aria-label="Diminuir 10 de sanidade">&laquo;</button>
-                <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de sanidade">&lsaquo;</button>
-              </div>
-              <div class="valores">10 / 10</div>
-              <div class="controles">
-                <button class="btn-acao" type="button" data-delta="1" aria-label="Aumentar 1 de sanidade">&rsaquo;</button>
-                <button class="btn-acao" type="button" data-delta="10" aria-label="Aumentar 10 de sanidade">&raquo;</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="stat-bloco esforco" data-stat="esforco" data-max="10">
-			<div class="barra-titulo">
-				<span class="stat-titulo">ESFORÇO</span>
-				<button class="btn-acao" type="button"></button>
-				 <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de vida">
-					<img class="icone" src="src/assets/editicon.png">
-				 </button>
-			</div>
-            <div class="barra">
-              <div class="barra-preenchimento" style="width: 100%;"></div>
-              <div class="controles">
-                <button class="btn-acao" type="button" data-delta="-10" aria-label="Diminuir 10 de esforço">&laquo;</button>
-                <button class="btn-acao" type="button" data-delta="-1" aria-label="Diminuir 1 de esforço">&lsaquo;</button>
-              </div>
-              <div class="valores">10 / 10</div>
-              <div class="controles">
-                <button class="btn-acao" type="button" data-delta="1" aria-label="Aumentar 1 de esforço">&rsaquo;</button>
-                <button class="btn-acao" type="button" data-delta="10" aria-label="Aumentar 10 de esforço">&raquo;</button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </aside>
-
-      <main class="col-center">
-        <div class="skills-head">
-          <h1 class="skills-title">PERÍCIAS</h1>
-          <button class="plus-btn" id="open-modal" type="button" aria-label="Adicionar perícia">+</button>
-        </div>
-        <ul class="skills-list" id="skills-list"></ul>
-      </main>
-
-      <section class="col-right" aria-hidden="true"></section>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N.E.X.U.S. — Fichas de RPG</title>
+  <link rel="stylesheet" href="src/style.css" />
+  <script src="src/main.ts" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-sigil">◈</span>
+      <div>
+        <h1>T.A.K.O.</h1>
+        <small>Sistema de Agentes &amp; Fichas</small>
+      </div>
     </div>
 
-    <dialog id="skill-modal">
-      <form class="modal-form" id="skill-form" method="dialog">
-        <h2>Nova perícia</h2>
+    <div class="topbar-actions">
+      <button id="btn-initiative" class="btn btn-secondary">⚔ Iniciativa</button>
+      <button id="btn-export" class="btn btn-secondary">⬇ Exportar .json</button>
+      <label class="btn btn-secondary file-label">
+        ⬆ Importar .json
+        <input id="input-import" type="file" accept=".json" hidden />
+      </label>
+      <button id="btn-reset" class="btn btn-danger">↺ Resetar</button>
+    </div>
+  </header>
 
-        <label class="field">
-          <span>Nome da perícia</span>
-          <input type="text" id="f-nome" autocomplete="off" required />
-        </label>
+  <main class="layout">
+    <!-- COLUNA ESQUERDA: IDENTIDADE, STATUS E ATRIBUTOS -->
+    <section class="panel sidebar-panel">
+      <div class="identity-grid">
+        <div class="field full">
+          <label for="char-name">Nome do Agente</label>
+          <input id="char-name" type="text" />
+        </div>
+        <div class="field">
+          <label for="char-class">Classe</label>
+          <select id="char-class">
+            <option value="Combatente">Combatente</option>
+            <option value="Especialista">Especialista</option>
+            <option value="Ocultista">Ocultista</option>
+            <option value="Mundano">Mundano</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="char-origin">Origem</label>
+          <input id="char-origin" type="text" />
+        </div>
+        <div class="field">
+          <label for="char-nex">NEX (%)</label>
+          <input id="char-nex" type="number" min="0" max="99" step="5" />
+        </div>
+        <div class="field">
+          <label for="char-defense">Defesa</label>
+          <input id="char-defense" type="number" min="0" />
+        </div>
+      </div>
 
-        <label class="field">
-          <span>Atributo</span>
-          <select id="f-attr">
+      <!-- BARRAS DE PV / SAN / PE -->
+      <div class="bars-container">
+        <div class="stat-bar-block" data-stat="pv">
+          <div class="stat-header">
+            <span>VIDA (PV)</span>
+            <div class="stat-values">
+              <input id="pv-curr" type="number" aria-label="PV Atual" />
+              <span>/</span>
+              <input id="pv-max" type="number" aria-label="PV Máximo" />
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="pv-fill" class="progress-fill pv"></div>
+          </div>
+          <div class="stat-controls">
+            <button data-delta="-5" data-target="pv">-5</button>
+            <button data-delta="-1" data-target="pv">-1</button>
+            <button data-delta="1" data-target="pv">+1</button>
+            <button data-delta="5" data-target="pv">+5</button>
+          </div>
+        </div>
+
+        <div class="stat-bar-block" data-stat="san">
+          <div class="stat-header">
+            <span>SANIDADE (SAN)</span>
+            <div class="stat-values">
+              <input id="san-curr" type="number" aria-label="SAN Atual" />
+              <span>/</span>
+              <input id="san-max" type="number" aria-label="SAN Máxima" />
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="san-fill" class="progress-fill san"></div>
+          </div>
+          <div class="stat-controls">
+            <button data-delta="-5" data-target="san">-5</button>
+            <button data-delta="-1" data-target="san">-1</button>
+            <button data-delta="1" data-target="san">+1</button>
+            <button data-delta="5" data-target="san">+5</button>
+          </div>
+        </div>
+
+        <div class="stat-bar-block" data-stat="pe">
+          <div class="stat-header">
+            <span>ESFORÇO (PE)</span>
+            <div class="stat-values">
+              <input id="pe-curr" type="number" aria-label="PE Atual" />
+              <span>/</span>
+              <input id="pe-max" type="number" aria-label="PE Máximo" />
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="pe-fill" class="progress-fill pe"></div>
+          </div>
+          <div class="stat-controls">
+            <button data-delta="-5" data-target="pe">-5</button>
+            <button data-delta="-1" data-target="pe">-1</button>
+            <button data-delta="1" data-target="pe">+1</button>
+            <button data-delta="5" data-target="pe">+5</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATRIBUTOS -->
+      <div class="section-title">Atributos (clique para rolar)</div>
+      <div id="attributes-grid" class="attributes-grid"></div>
+    </section>
+
+    <!-- COLUNA CENTRAL: ABAS (PERÍCIAS, COMBATE, RITUAIS, INVENTÁRIO) -->
+    <section class="panel main-panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="skills">Perícias</button>
+        <button class="tab" data-tab="attacks">Combate</button>
+        <button class="tab" data-tab="rituals">Rituais</button>
+        <button class="tab" data-tab="inventory">Inventário</button>
+        <button class="tab" data-tab="notes">Notas</button>
+      </nav>
+
+      <!-- PERÍCIAS -->
+      <div id="tab-skills" class="tab-content active">
+        <div class="toolbar">
+          <input id="skill-search" type="search" placeholder="Filtrar perícia..." />
+        </div>
+        <div id="skills-list" class="skills-list"></div>
+      </div>
+
+      <!-- COMBATE -->
+      <div id="tab-attacks" class="tab-content">
+        <form id="form-attack" class="inline-form">
+          <input id="atk-name" type="text" placeholder="Arma / Ataque" required />
+          <select id="atk-attr">
             <option value="AGI">AGI</option>
             <option value="FOR">FOR</option>
             <option value="INT">INT</option>
             <option value="PRE">PRE</option>
             <option value="VIG">VIG</option>
           </select>
-        </label>
+          <input id="atk-bonus" type="number" placeholder="Bônus" value="5" />
+          <input id="atk-damage" type="text" placeholder="Dano (ex: 1d12+2)" required />
+          <button type="submit" class="btn btn-primary">+ Adicionar</button>
+        </form>
+        <div id="attacks-list" class="card-list"></div>
+      </div>
 
-        <label class="field">
-          <span>Dados</span>
-          <input type="text" id="campo-dados" autocomplete="off" />
-        </label>
+      <!-- RITUAIS -->
+      <div id="tab-rituals" class="tab-content">
+        <form id="form-ritual" class="inline-form">
+          <input id="rit-name" type="text" placeholder="Nome do Ritual" required />
+          <select id="rit-element">
+            <option value="Sangue">Sangue</option>
+            <option value="Morte">Morte</option>
+            <option value="Conhecimento">Conhecimento</option>
+            <option value="Energia">Energia</option>
+            <option value="Medo">Medo</option>
+          </select>
+          <input id="rit-cost" type="number" min="1" placeholder="PE" value="1" required />
+          <input id="rit-desc" type="text" placeholder="Efeito / Dano (ex: 2d6)" />
+          <button type="submit" class="btn btn-primary">+ Adicionar</button>
+        </form>
+        <div id="rituals-list" class="card-list"></div>
+      </div>
 
-        <label class="field">
-          <span>A+</span>
-          <input type="text" id="f-amais" autocomplete="off" />
-        </label>
-
-        <div class="modal-actions">
-          <button class="btn-sec" id="close-modal" type="button">Cancelar</button>
-          <button class="btn-pri" type="submit">Salvar</button>
+      <!-- INVENTÁRIO -->
+      <div id="tab-inventory" class="tab-content">
+        <div class="inventory-summary">
+          <span>Carga atual: <strong id="inv-weight">0</strong> / <strong id="inv-max">10</strong> espaços</span>
         </div>
+        <form id="form-item" class="inline-form">
+          <input id="item-name" type="text" placeholder="Item" required />
+          <input id="item-spaces" type="number" min="0" step="1" value="1" placeholder="Espaços" />
+          <input id="item-desc" type="text" placeholder="Descrição / Categoria" />
+          <button type="submit" class="btn btn-primary">+ Adicionar</button>
+        </form>
+        <div id="inventory-list" class="card-list"></div>
+      </div>
+
+      <!-- ANOTAÇÕES -->
+      <div id="tab-notes" class="tab-content">
+        <textarea id="char-notes" class="notes-area" placeholder="Anotações da investigação, pistas, NPCs, histórico do agente..."></textarea>
+      </div>
+    </section>
+
+    <!-- COLUNA DIREITA: ROLADOR DE DADOS & HISTÓRICO -->
+    <aside class="panel dice-panel">
+      <div class="section-title">Rolador Rápido</div>
+      <form id="form-custom-roll" class="dice-form">
+        <input id="custom-dice-input" type="text" placeholder="Ex: 2d6+3, 1d20, 3d8" />
+        <button type="submit" class="btn btn-primary">Rolar</button>
       </form>
-    </dialog>
-  </body>
+
+      <div class="quick-dice">
+        <button data-dice="1d4">d4</button>
+        <button data-dice="1d6">d6</button>
+        <button data-dice="1d8">d8</button>
+        <button data-dice="1d10">d10</button>
+        <button data-dice="1d12">d12</button>
+        <button data-dice="1d20">d20</button>
+        <button data-dice="1d100">d100</button>
+      </div>
+
+      <div class="log-header">
+        <span class="section-title">Histórico de Rolagens</span>
+        <button id="btn-clear-log" class="btn-link">Limpar</button>
+      </div>
+      <div id="roll-log" class="roll-log"></div>
+    </aside>
+  </main>
+
+  <!-- MODAL DE INICIATIVA -->
+  <div id="modal-initiative" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>⚔ Rastreador de Iniciativa</h2>
+        <button id="btn-close-initiative" class="btn-icon">✕</button>
+      </div>
+
+      <form id="form-initiative" class="inline-form">
+        <input id="init-name" type="text" placeholder="Nome (Jogador ou Criatura)" required />
+        <input id="init-value" type="number" placeholder="Valor" required />
+        <button type="submit" class="btn btn-primary">Adicionar</button>
+      </form>
+
+      <div id="initiative-list" class="initiative-list"></div>
+
+      <div class="modal-footer">
+        <button id="btn-next-turn" class="btn btn-primary">Próximo Turno ▶</button>
+        <button id="btn-clear-init" class="btn btn-danger">Limpar Combate</button>
+      </div>
+    </div>
+  </div>
+</body>
 </html>
