@@ -43,8 +43,7 @@ FOR SELECT
 TO authenticated
 USING (
     EXISTS (
-        SELECT 1
-        FROM public.campaign_members
+        SELECT 1 FROM public.campaign_members
         WHERE campaign_members.campaign_id = campaigns.id
         AND campaign_members.member_id = auth.uid()
     )
@@ -62,5 +61,19 @@ USING (
         WHERE cc.character_id = characters.id
         AND cm.member_id = auth.uid()
         AND cm.role = 'GM'
+    )
+);
+
+
+CREATE POLICY "Membros da campanha podem ver fichas da mesa"
+ON public.characters
+FOR SELECT
+TO authenticated
+USING (
+    EXISTS (
+        SELECT 1
+        FROM public.campaign_characters characters
+        JOIN public.campaign_members members ON characters.campaign_id = members.campaign_id
+        WHERE 
     )
 );

@@ -196,6 +196,15 @@ html, body {
   justify-content: space-between;
 }
 
+.barra-titulo {
+position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .barra-preenchimento {
   position: absolute;
   inset: 0 auto 0 0;
@@ -235,6 +244,11 @@ html, body {
   cursor: pointer;
 
   transition: background .15s;
+}
+
+.icone {
+width: 15px;
+  height: 15px;
 }
 
 .btn-acao:hover {

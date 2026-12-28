@@ -1,3 +1,2 @@
-import { InitializeAttributes } from "./attributes";
-
-InitializeAttributes()
+import "./attributes";
+import "./stats"
